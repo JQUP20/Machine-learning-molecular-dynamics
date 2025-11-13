@@ -17,7 +17,9 @@ This repository contains theoretical materials, practical tutorials, and case st
 ├── 01_theory/                          # Theoretical foundations
 │   ├── 01_four_paradigms/             # Scientific research paradigms
 │   ├── 02_ai4science_overview/        # AI4Science applications
-│   └── 03_molecular_dynamics/         # MD and quantum chemistry basics
+│   ├── 03_molecular_dynamics/         # MD and quantum chemistry basics
+│   ├── 04_graph_neural_networks/      # Graph neural networks and MPNN
+│   └── 05_equivariant_models/         # Equivariant neural networks
 ├── 02_linux_basics/                    # Linux and HPC fundamentals
 ├── 03_python_environment/              # Python, Anaconda, PyTorch setup
 ├── 04_ase_tutorials/                   # Atomic Simulation Environment
@@ -29,6 +31,12 @@ This repository contains theoretical materials, practical tutorials, and case st
 ├── 07_case_studies/                    # Comparative case studies
 │   ├── traditional_forcefield/        # Classical force field approach
 │   └── ml_forcefield/                 # Machine learning approach
+├── 08_gnn_tutorials/                   # Graph neural network tutorials
+│   ├── 01_schnet/                     # SchNet: Continuous-filter CNN
+│   ├── 02_painn/                      # PaiNN: Equivariant message passing
+│   ├── 03_nequip/                     # NequIP: E(3)-equivariant networks
+│   ├── 04_mace/                       # MACE: Multi-body equivariant
+│   └── 05_allegro/                    # Allegro: Strictly local potentials
 ├── scripts/                            # Utility and automation scripts
 ├── data/                               # Example structures and datasets
 └── visualization/                      # Analysis and plotting tools
@@ -81,6 +89,18 @@ python plot_results.py
    - DFT functionals and basis sets
    - Force fields: empirical vs. first-principles vs. machine learning
 
+3. **Graph Neural Networks** (`01_theory/04_graph_neural_networks/`)
+   - Message passing neural networks (MPNN)
+   - Invariant GNNs: SchNet, DimeNet++, CGCNN
+   - Continuous-filter convolutions and directional message passing
+   - Spherical harmonics and angular information
+
+4. **Equivariant Neural Networks** (`01_theory/05_equivariant_models/`)
+   - Equivariance vs. invariance
+   - Group theory fundamentals for ML
+   - Irreducible representations and E(3) equivariance
+   - Equivariant models: PaiNN, NequIP, MACE, Allegro
+
 ### Practical Modules
 
 3. **Linux & HPC Basics** (`02_linux_basics/`)
@@ -115,6 +135,15 @@ python plot_results.py
    - Machine learning potentials (DeepMD, NequIP, MACE)
    - Comparative analysis and visualization
 
+### Machine Learning Modules
+
+9. **Graph Neural Network Tutorials** (`08_gnn_tutorials/`)
+   - **SchNet** (`01_schnet/`): QM9 dataset training, model evaluation, MD simulations
+   - **PaiNN** (`02_painn/`): Equivariant message passing, force prediction, SchNet comparison
+   - **NequIP** (`03_nequip/`): E(3)-equivariant networks, LAMMPS integration, Nature paper reproduction
+   - **MACE** (`04_mace/`): Multi-body equivariant potentials, foundation models, fine-tuning
+   - **Allegro** (`05_allegro/`): Strictly local potentials, large-scale MD, stability analysis
+
 ## Key Features
 
 - **Hands-on Examples**: Working code for all major tools
@@ -127,7 +156,7 @@ python plot_results.py
 
 ### Software Dependencies
 
-- Python 3.8+
+- Python 3.10+
 - PyTorch 2.0+
 - ASE (Atomic Simulation Environment)
 - NumPy, SciPy, Matplotlib
@@ -139,7 +168,14 @@ python plot_results.py
 - LAMMPS (for MD simulations)
 - VASP (for DFT calculations, requires license)
 - VASPKIT (for VASP workflow automation)
-- DeepMD-kit, NequIP, or MACE (for ML potentials)
+
+### Machine Learning Potentials
+
+- **SchNetPack**: SchNet and PaiNN models
+- **e3nn**: E(3)-equivariant neural networks library
+- **NequIP**: E(3)-equivariant graph neural networks
+- **MACE**: Multi-body atomic cluster expansion
+- **Allegro**: Strictly local equivariant potentials
 
 ## Learning Path
 
@@ -154,9 +190,19 @@ python plot_results.py
 3. Run traditional force field case study
 
 ### Advanced
-1. Implement ML force field workflows
-2. Compare traditional vs. ML approaches
-3. Develop custom analysis and visualization tools
+1. Study graph neural networks theory (`01_theory/04_graph_neural_networks/`)
+2. Learn equivariant models (`01_theory/05_equivariant_models/`)
+3. Train SchNet and PaiNN on QM9 dataset
+4. Implement NequIP/MACE/Allegro for MD simulations
+5. Compare traditional vs. ML approaches across different systems
+6. Develop custom analysis and visualization tools
+
+### Expert
+1. Reproduce Nature Communications results with NequIP/MACE/Allegro
+2. Fine-tune foundation models (MACE-MP-0) for specific systems
+3. Implement active learning workflows
+4. Scale to large systems (>10000 atoms) with Allegro
+5. Contribute to open-source ML potential development
 
 ## Contributing
 
