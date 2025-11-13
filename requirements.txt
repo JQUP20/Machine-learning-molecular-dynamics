@@ -1,0 +1,56 @@
+# AI4Science Molecular Dynamics Course - Python Dependencies
+
+# ===== Core Scientific Stack =====
+numpy>=1.24.0
+scipy>=1.10.0
+matplotlib>=3.7.0
+pandas>=2.0.0
+
+# ===== Jupyter and Interactive Computing =====
+jupyter>=1.0.0
+jupyterlab>=4.0.0
+ipython>=8.0.0
+ipykernel>=6.0.0
+notebook>=7.0.0
+
+# ===== Machine Learning =====
+torch>=2.0.0
+scikit-learn>=1.3.0
+tensorboard>=2.13.0
+
+# ===== Molecular Simulation =====
+ase>=3.22.0
+mdtraj>=1.9.9
+mdanalysis>=2.5.0
+
+# ===== Visualization =====
+seaborn>=0.12.0
+plotly>=5.14.0
+# py3dmol>=2.0.0  # Optional for 3D visualization
+
+# ===== Data Handling =====
+h5py>=3.9.0
+netcdf4>=1.6.0
+pyyaml>=6.0
+tqdm>=4.65.0
+
+# ===== Chemistry and Materials =====
+# pymatgen>=2023.5.10  # For VASP analysis (large dependency)
+# openbabel>=3.1.1  # For molecular file conversion (requires conda)
+
+# ===== Development and Testing =====
+pytest>=7.4.0
+black>=23.3.0
+flake8>=6.0.0
+ipdb>=0.13.13
+
+# ===== ML Potentials (optional, install separately) =====
+# These require specific installation procedures:
+# deepmd-kit  # pip install deepmd-kit[gpu,cpu,test]
+# nequip      # pip install nequip
+# mace-torch  # pip install mace-torch
+# e3nn        # pip install e3nn (dependency for NequIP/MACE)
+
+# ===== Additional Utilities =====
+requests>=2.31.0
+joblib>=1.3.0

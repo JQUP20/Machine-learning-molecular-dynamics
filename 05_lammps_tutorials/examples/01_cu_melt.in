@@ -1,0 +1,64 @@
+# Copper FCC melting simulation
+# Demonstrates heating solid Cu to liquid phase
+
+# ===== Initialization =====
+units           metal
+atom_style      atomic
+dimension       3
+boundary        p p p
+
+# ===== Atom Definition =====
+lattice         fcc 3.615
+region          box block 0 10 0 10 0 10
+create_box      1 box
+create_atoms    1 box
+mass            1 63.546
+
+# ===== Force Field =====
+# Using EAM potential for Cu
+pair_style      eam
+pair_coeff      * * Cu_u3.eam
+
+# ===== Settings =====
+neighbor        0.3 bin
+neigh_modify    delay 5 every 1
+
+# ===== Groups and Computes =====
+compute         pe all pe/atom
+compute         ke all ke/atom
+compute         msd all msd
+
+# ===== Output =====
+thermo          100
+thermo_style    custom step temp pe ke etotal press vol density
+
+dump            1 all custom 500 dump.cu_melt.lammpstrj id type x y z c_pe c_ke
+dump_modify     1 sort id
+
+# ===== Energy Minimization =====
+minimize        1.0e-4 1.0e-6 1000 10000
+
+# ===== Equilibration at 300 K =====
+reset_timestep  0
+velocity        all create 300.0 87287
+fix             1 all nvt temp 300.0 300.0 0.1
+timestep        0.001
+run             5000
+
+# ===== Heating to 2000 K =====
+unfix           1
+fix             1 all nvt temp 300.0 2000.0 0.1
+run             50000
+
+# ===== Hold at 2000 K =====
+unfix           1
+fix             1 all nvt temp 2000.0 2000.0 0.1
+run             20000
+
+# ===== Cooling back to 300 K =====
+unfix           1
+fix             1 all nvt temp 2000.0 300.0 0.1
+run             50000
+
+write_data      final.data
+write_restart   restart.cu_melt

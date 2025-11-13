@@ -1,0 +1,89 @@
+# LAMMPS Input: Cu-Ni Alloy with EAM Potential
+# Traditional force field molecular dynamics simulation
+
+# ===== Initialization =====
+units           metal
+atom_style      atomic
+dimension       3
+boundary        p p p
+
+# ===== Read Structure =====
+read_data       cu_ni_alloy.data
+
+# ===== Force Field: EAM =====
+pair_style      eam/alloy
+pair_coeff      * * CuNi.eam.alloy Cu Ni
+
+# Note: CuNi.eam.alloy should be downloaded from:
+# https://www.ctcms.nist.gov/potentials/
+# Or use NIST Interatomic Potentials Repository
+
+# ===== Neighbor Settings =====
+neighbor        0.3 bin
+neigh_modify    delay 5 every 1 check yes
+
+# ===== Groups and Computes =====
+group           cu type 1
+group           ni type 2
+
+compute         pe all pe/atom
+compute         ke all ke/atom
+compute         temp_cu cu temp
+compute         temp_ni ni temp
+
+# RDF computes
+compute         rdf_all all rdf 200 1 1 1 2 2 2
+
+# MSD compute
+compute         msd_all all msd
+
+# ===== Output Settings =====
+thermo          100
+thermo_style    custom step temp pe ke etotal press vol density &
+                c_temp_cu c_temp_ni
+
+dump            1 all custom 500 dump.alloy.lammpstrj &
+                id type x y z c_pe c_ke
+dump_modify     1 sort id
+
+# ===== Energy Minimization =====
+minimize        1.0e-4 1.0e-6 1000 10000
+
+# ===== Equilibration: Heating to 300 K =====
+reset_timestep  0
+velocity        all create 0.1 87287
+
+fix             1 all nvt temp 0.1 300.0 0.1
+timestep        0.001  # 1 fs
+
+run             10000   # 10 ps
+
+unfix           1
+
+# ===== Equilibration at 300 K =====
+fix             1 all nvt temp 300.0 300.0 0.1
+
+run             20000   # 20 ps
+
+# ===== Production Run =====
+reset_timestep  0
+
+# Output files
+fix             rdf_out all ave/time 100 1 100 c_rdf_all[*] &
+                file rdf.dat mode vector
+fix             msd_out all ave/time 100 1 100 c_msd_all[*] &
+                file msd.dat mode vector
+
+# Thermo output to file
+fix             thermo_out all print 100 &
+                "$(step) $(temp) $(pe) $(ke) $(etotal) $(press)" &
+                file thermo.dat screen no &
+                title "# step temp pe ke etotal press"
+
+run             100000  # 100 ps
+
+# ===== Write Final Configuration =====
+write_data      final_config.data
+write_restart   restart.alloy
+
+print           "Simulation complete!"
