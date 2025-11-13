@@ -29,6 +29,12 @@ This repository contains theoretical materials, practical tutorials, and case st
 ├── 07_case_studies/                    # Comparative case studies
 │   ├── traditional_forcefield/        # Classical force field approach
 │   └── ml_forcefield/                 # Machine learning approach
+├── 08_nep_training/                    # NEP potential training and metal systems
+│   ├── dataset_preparation/           # VASP to NEP conversion, perturbations
+│   ├── training/                      # NEP model training configs
+│   ├── metal_simulations/             # Al tensile, Cu melting, Cu-Ni compression
+│   ├── visualization/                 # RDF, MSD, stress-strain plotting
+│   └── examples/                      # Complete workflow examples
 ├── scripts/                            # Utility and automation scripts
 ├── data/                               # Example structures and datasets
 └── visualization/                      # Analysis and plotting tools
@@ -115,6 +121,16 @@ python plot_results.py
    - Machine learning potentials (DeepMD, NequIP, MACE)
    - Comparative analysis and visualization
 
+9. **NEP Potential Training & Metal Systems** (`08_nep_training/`)
+   - NEP (Neuroevolution Potential) theory and features
+   - Dataset preparation from VASP OUTCAR
+   - NEP model training with GPUMD/calorine
+   - Metal system applications:
+     * Al tensile test (Young's modulus, yield strength)
+     * Cu melting point prediction (two-phase coexistence)
+     * Cu-Ni alloy compression (bulk modulus)
+   - Publication-quality visualization (RDF, MSD, stress-strain)
+
 ## Key Features
 
 - **Hands-on Examples**: Working code for all major tools
@@ -140,6 +156,7 @@ python plot_results.py
 - VASP (for DFT calculations, requires license)
 - VASPKIT (for VASP workflow automation)
 - DeepMD-kit, NequIP, or MACE (for ML potentials)
+- GPUMD & calorine (for NEP potential training and simulation)
 
 ## Learning Path
 
@@ -156,7 +173,9 @@ python plot_results.py
 ### Advanced
 1. Implement ML force field workflows
 2. Compare traditional vs. ML approaches
-3. Develop custom analysis and visualization tools
+3. Train NEP potentials from DFT data (`08_nep_training/`)
+4. Run production metal simulations (tensile, compression, melting)
+5. Develop custom analysis and visualization tools
 
 ## Contributing
 

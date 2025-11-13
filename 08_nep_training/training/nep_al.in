@@ -1,0 +1,38 @@
+# NEP Training Configuration for Aluminum
+# Optimized for lightweight FCC metals
+#
+# Usage: Place this file in the same directory as train.xyz and test.xyz
+#        Run: nep
+
+# === Basic Parameters ===
+type 1 Al                       # Single element (Al)
+version 4                        # NEP version 4
+cutoff 6.0 4.5                  # Smaller cutoffs for lighter metals
+n_max 6 4                       # Moderate expansion order
+l_max 4 2 0                     # Angular expansion (no 4-body for simplicity)
+basis_size 10 10                # Moderate basis size
+
+# === Neural Network ===
+neuron 80                       # Smaller network for simpler system
+
+# === Training Parameters ===
+generation 80000                # Fewer generations needed
+batch 2000                      # Batch size
+population 50                   # Population size
+
+# === Loss Function Weights ===
+lambda_e 1.0                    # Energy loss weight
+lambda_f 1.0                    # Force loss weight
+lambda_v 0.1                    # Virial loss weight
+
+# === Regularization ===
+lambda_1 -1                     # L1 regularization (auto)
+lambda_2 -1                     # L2 regularization (auto)
+
+# === Notes ===
+# For Al:
+# - Expected energy RMSE: < 3 meV/atom
+# - Expected force RMSE: < 0.06 eV/Å
+# - Training time: ~1-2 hours on GPU
+# - Al is relatively "easy" to fit due to simple electronic structure
+# - Good for testing NEP workflow

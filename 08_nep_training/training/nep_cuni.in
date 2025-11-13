@@ -1,0 +1,39 @@
+# NEP Training Configuration for Cu-Ni Alloy System
+# Optimized for binary FCC alloys
+#
+# Usage: Place this file in the same directory as train.xyz and test.xyz
+#        Run: nep
+
+# === Basic Parameters ===
+type 2 Cu Ni                    # Binary alloy system
+version 4                        # NEP version 4
+cutoff 8.0 6.0                  # Cutoff radii: radial(8Å), angular(6Å)
+n_max 8 4                       # Max radial and angular expansion order
+l_max 4 2 1                     # Max angular quantum numbers
+basis_size 12 12                # Number of basis functions
+
+# === Neural Network ===
+neuron 100                      # Hidden layer neurons
+                                # Alloys need similar/slightly larger models
+
+# === Training Parameters ===
+generation 150000               # Longer training for alloys
+batch 2000                      # Batch size
+population 50                   # Population size
+
+# === Loss Function Weights ===
+lambda_e 1.0                    # Energy loss weight
+lambda_f 1.0                    # Force loss weight
+lambda_v 0.1                    # Virial loss weight
+
+# === Regularization ===
+lambda_1 -1                     # L1 regularization (auto)
+lambda_2 -1                     # L2 regularization (auto)
+
+# === Notes ===
+# For Cu-Ni alloy:
+# - Expected energy RMSE: < 5 meV/atom
+# - Expected force RMSE: < 0.08 eV/Å
+# - Training time: ~4-6 hours on GPU
+# - Important: Ensure training data covers various compositions
+# - Recommended compositions in training: 0%, 25%, 50%, 75%, 100% Ni

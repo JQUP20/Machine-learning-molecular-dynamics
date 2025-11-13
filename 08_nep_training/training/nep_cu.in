@@ -1,0 +1,38 @@
+# NEP Training Configuration for Pure Copper
+# This configuration is optimized for FCC metal systems
+#
+# Usage: Place this file in the same directory as train.xyz and test.xyz
+#        Run: nep
+
+# === Basic Parameters ===
+type 1 Cu                       # Single element system
+version 4                        # NEP version 4 (latest)
+cutoff 8.0 6.0                  # Cutoff radii: radial(8Å), angular(6Å)
+n_max 8 4                       # Max radial(8) and angular(4) expansion order
+l_max 4 2 1                     # Max angular quantum numbers
+basis_size 12 12                # Number of basis functions
+
+# === Neural Network ===
+neuron 100                      # Hidden layer neurons
+                                # Larger values → more expressive but slower
+
+# === Training Parameters ===
+generation 100000               # Maximum training generations
+batch 2000                      # Batch size (configs per generation)
+population 50                   # Population size for genetic algorithm
+
+# === Loss Function Weights ===
+lambda_e 1.0                    # Energy loss weight
+lambda_f 1.0                    # Force loss weight
+lambda_v 0.1                    # Virial (stress) loss weight
+
+# === Regularization ===
+lambda_1 -1                     # L1 regularization (-1 = auto)
+lambda_2 -1                     # L2 regularization (-1 = auto)
+
+# === Notes ===
+# For Cu:
+# - Expected energy RMSE: < 2 meV/atom
+# - Expected force RMSE: < 0.05 eV/Å
+# - Training time: ~2-4 hours on GPU
+# - Convergence: Usually after 50,000-80,000 generations
