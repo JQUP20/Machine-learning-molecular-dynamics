@@ -1,0 +1,79 @@
+{
+  "_comment": "DP-GEN machine configuration file",
+  "api_version": "1.0",
+
+  "_comment": "Training resources (4 models in parallel)",
+  "train": [
+    {
+      "machine": {
+        "hostname": "localhost",
+        "port": 22,
+        "username": "your_username",
+        "work_path": "/home/user/dpgen_work/train"
+      },
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 8,
+        "gpu_per_node": 1,
+        "queue_name": "gpu",
+        "group_size": 4,
+        "custom_flags": [
+          "#SBATCH --gres=gpu:1",
+          "#SBATCH --time=48:00:00"
+        ]
+      },
+      "command": "dp",
+      "python": "python"
+    }
+  ],
+
+  "_comment": "Model deviation (LAMMPS MD) resources",
+  "model_devi": [
+    {
+      "machine": {
+        "hostname": "localhost",
+        "port": 22,
+        "username": "your_username",
+        "work_path": "/home/user/dpgen_work/model_devi"
+      },
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 16,
+        "gpu_per_node": 1,
+        "queue_name": "gpu",
+        "group_size": 10,
+        "custom_flags": [
+          "#SBATCH --gres=gpu:1",
+          "#SBATCH --time=12:00:00"
+        ]
+      },
+      "command": "lmp",
+      "python": "python"
+    }
+  ],
+
+  "_comment": "First-principles (DFT) calculation resources",
+  "fp": [
+    {
+      "machine": {
+        "hostname": "hpc.cluster.edu",
+        "port": 22,
+        "username": "hpc_username",
+        "work_path": "/scratch/user/dpgen/fp"
+      },
+      "resources": {
+        "number_node": 1,
+        "cpu_per_node": 32,
+        "gpu_per_node": 0,
+        "queue_name": "normal",
+        "group_size": 5,
+        "custom_flags": [
+          "#SBATCH --time=24:00:00",
+          "#SBATCH --mem=64G"
+        ]
+      },
+      "command": "mpirun -n 32 vasp_std",
+      "python": "python"
+    }
+  ]
+}

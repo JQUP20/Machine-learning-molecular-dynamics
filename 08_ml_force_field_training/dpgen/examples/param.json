@@ -1,0 +1,121 @@
+{
+  "_comment": "DP-GEN parameter file for Cu-Ni alloy system",
+
+  "type_map": ["Cu", "Ni"],
+  "mass_map": [63.546, 58.693],
+
+  "init_data_prefix": "",
+  "init_data_sys": [],
+
+  "sys_configs": [
+    ["conf/POSCAR_Cu"],
+    ["conf/POSCAR_CuNi"]
+  ],
+  "sys_batch_size": [1, 1],
+
+  "_comment": "DeePMD model configuration",
+  "default_training_param": {
+    "model": {
+      "type_map": ["Cu", "Ni"],
+      "descriptor": {
+        "type": "se_e2_a",
+        "sel": [60, 60],
+        "rcut_smth": 0.50,
+        "rcut": 6.00,
+        "neuron": [25, 50, 100],
+        "resnet_dt": false,
+        "axis_neuron": 12,
+        "seed": 1
+      },
+      "fitting_net": {
+        "neuron": [240, 240, 240],
+        "resnet_dt": true,
+        "seed": 1
+      }
+    },
+    "learning_rate": {
+      "type": "exp",
+      "start_lr": 0.001,
+      "stop_lr": 3.51e-8,
+      "decay_steps": 5000
+    },
+    "loss": {
+      "type": "ener",
+      "start_pref_e": 0.02,
+      "limit_pref_e": 1,
+      "start_pref_f": 1000,
+      "limit_pref_f": 1,
+      "start_pref_v": 0,
+      "limit_pref_v": 0
+    },
+    "training": {
+      "training_data": {
+        "systems": [],
+        "batch_size": "auto"
+      },
+      "validation_data": {
+        "systems": [],
+        "batch_size": 1,
+        "numb_btch": 10
+      },
+      "numb_steps": 400000,
+      "seed": 1,
+      "disp_file": "lcurve.out",
+      "disp_freq": 1000,
+      "save_freq": 10000
+    }
+  },
+
+  "_comment": "Model deviation (LAMMPS MD exploration)",
+  "model_devi_dt": 0.002,
+  "model_devi_skip": 0,
+  "model_devi_f_trust_lo": 0.05,
+  "model_devi_f_trust_hi": 0.15,
+  "model_devi_e_trust_lo": 10000000.0,
+  "model_devi_e_trust_hi": 10000000.0,
+  "model_devi_clean_traj": true,
+  "model_devi_jobs": [
+    {
+      "_idx": "00",
+      "sys_idx": [0, 1],
+      "temps": [100, 300, 500],
+      "press": [1.0],
+      "trj_freq": 10,
+      "nsteps": 2000,
+      "ensemble": "nvt"
+    },
+    {
+      "_idx": "01",
+      "sys_idx": [0, 1],
+      "temps": [300, 600, 900],
+      "press": [1.0, 100.0],
+      "trj_freq": 10,
+      "nsteps": 3000,
+      "ensemble": "npt"
+    }
+  ],
+
+  "_comment": "First-principles (DFT) calculation",
+  "fp_style": "vasp",
+  "shuffle_poscar": false,
+  "fp_task_max": 50,
+  "fp_task_min": 10,
+  "fp_pp_path": "/path/to/vasp/potcar",
+  "fp_pp_files": ["POTCAR_Cu", "POTCAR_Ni"],
+  "fp_params": {
+    "ecut": 520,
+    "ediff": 1e-6,
+    "kspacing": 0.16,
+    "kgamma": false,
+    "npar": 4,
+    "kpar": 1,
+    "nelm": 100,
+    "ismear": 1,
+    "sigma": 0.2,
+    "isym": 0,
+    "lreal": "Auto",
+    "lwave": false,
+    "lcharg": false,
+    "addgrid": true
+  }
+}

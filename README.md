@@ -29,6 +29,10 @@ This repository contains theoretical materials, practical tutorials, and case st
 ├── 07_case_studies/                    # Comparative case studies
 │   ├── traditional_forcefield/        # Classical force field approach
 │   └── ml_forcefield/                 # Machine learning approach
+├── 08_ml_force_field_training/         # Day 2: ML Force Field Model Design
+│   ├── theory/                         # ML/DL basics and scientific ML
+│   ├── deepmd/                         # DeePMD-kit tutorials
+│   └── dpgen/                          # DP-GEN workflow
 ├── scripts/                            # Utility and automation scripts
 ├── data/                               # Example structures and datasets
 └── visualization/                      # Analysis and plotting tools
@@ -115,6 +119,14 @@ python plot_results.py
    - Machine learning potentials (DeepMD, NequIP, MACE)
    - Comparative analysis and visualization
 
+### Day 2: ML Force Field Training
+
+9. **Machine Learning Force Field Model Design** (`08_ml_force_field_training/`)
+   - **Theory**: ML/DL fundamentals, neural networks, scientific ML principles
+   - **DeePMD-kit**: Installation, training, model compression, LAMMPS integration
+   - **DP-GEN**: Active learning workflow for automated training data generation
+   - **Hands-on**: Complete examples for water and metal systems
+
 ## Key Features
 
 - **Hands-on Examples**: Working code for all major tools
@@ -174,6 +186,8 @@ This is an educational resource. Contributions, corrections, and improvements ar
 - [VASP Wiki](https://www.vasp.at/wiki/)
 - [ASE Documentation](https://wiki.fysik.dtu.dk/ase/)
 - [PyTorch Documentation](https://pytorch.org/docs/)
+- [DeePMD-kit Documentation](https://docs.deepmodeling.com/projects/deepmd/)
+- [DP-GEN Documentation](https://docs.deepmodeling.com/projects/dpgen/)
 
 ## License
 
